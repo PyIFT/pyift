@@ -24,8 +24,8 @@ PyObject *_seedCompetitionGrid(PyArrayObject *_image, PyArrayObject *_seeds)
     seeds = (PyArrayObject*) PyArray_FROM_OTF((PyObject*) _seeds, NPY_LONG, NPY_ARRAY_CARRAY_RO);
     if (!image || !seeds) goto err1;
 
-    if (PyArray_SIZE(image) > INT_MAX) {
-        PyErr_SetString(PyExc_ValueError, "`image` is too large.");
+    if (PyArray_SIZE(image) > INT_MAX || PyArray_SIZE(seeds) > INT_MAX) {
+        PyErr_SetString(PyExc_ValueError, "`image` or `seeds` is too large.");
         goto err1;
     }
 
@@ -277,8 +277,8 @@ PyObject *_dynamicArcWeightGridRoot(PyArrayObject *_image, PyArrayObject *_seeds
     seeds = (PyArrayObject*) PyArray_FROM_OTF((PyObject*) _seeds, NPY_LONG, NPY_ARRAY_CARRAY_RO);
     if (!image || !seeds) goto err1;
 
-    if (PyArray_SIZE(image) > INT_MAX) {
-        PyErr_SetString(PyExc_ValueError, "`image` is too large.");
+    if (PyArray_SIZE(image) > INT_MAX || PyArray_SIZE(seeds) > INT_MAX) {
+        PyErr_SetString(PyExc_ValueError, "`image` or `seeds` is too large.");
         goto err1;
     }
 
@@ -449,8 +449,8 @@ PyObject *_dynamicArcWeightGridLabel(PyArrayObject *_image, PyArrayObject *_seed
     seeds = (PyArrayObject*) PyArray_FROM_OTF((PyObject*) _seeds, NPY_LONG, NPY_ARRAY_CARRAY_RO);
     if (!image || !seeds) goto err1;
 
-    if (PyArray_SIZE(image) > INT_MAX) {
-        PyErr_SetString(PyExc_ValueError, "`image` is too large.");
+    if (PyArray_SIZE(image) > INT_MAX || PyArray_SIZE(seeds) > INT_MAX) {
+        PyErr_SetString(PyExc_ValueError, "`image` or `seeds` is too large.");
         goto err1;
     }
 
@@ -626,8 +626,8 @@ PyObject *_dynamicArcWeightGridExpDecay(PyArrayObject *_image, PyArrayObject *_s
     seeds = (PyArrayObject*) PyArray_FROM_OTF((PyObject*) _seeds, NPY_LONG, NPY_ARRAY_CARRAY_RO);
     if (!image || !seeds) goto err1;
 
-    if (PyArray_SIZE(image) > INT_MAX) {
-        PyErr_SetString(PyExc_ValueError, "`image` is too large.");
+    if (PyArray_SIZE(image) > INT_MAX || PyArray_SIZE(seeds) > INT_MAX) {
+        PyErr_SetString(PyExc_ValueError, "`image` or `seeds` is too large.");
         goto err1;
     }
 
